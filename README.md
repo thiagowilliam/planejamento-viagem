@@ -1,34 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maré
+
+Maré é um planejador inteligente de viagens: cruza previsão do tempo, tabela de marés e orçamento do usuário para montar o roteiro ideal.
+
+O design do produto vive em um arquivo Pencil (`pencil-lunaris.pen`) e é a fonte de verdade para cores, tipografia e geometria usadas no código — veja [CLAUDE.md](./CLAUDE.md) para os detalhes e convenções de implementação.
+
+## Stack
+
+- **[Next.js](https://nextjs.org)** (App Router, diretório `src/`)
+- **TypeScript**
+- **[Tailwind CSS v4](https://tailwindcss.com)**
+- **[shadcn/ui](https://ui.shadcn.com)** com **[Base UI](https://base-ui.com)** como primitivo acessível (em vez de Radix)
+- **[tailwind-variants](https://www.tailwind-variants.org)** para variantes de componentes (substitui `class-variance-authority`)
+- **[lucide-react](https://lucide.dev)** como biblioteca de ícones
+- **ESLint** + **Prettier** (lint e formatação)
+- **pnpm** como gerenciador de pacotes
 
 ## Getting Started
 
-First, run the development server:
+Instale as dependências e rode o servidor de desenvolvimento:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) para ver o resultado.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Existe também uma página de showcase dos componentes de UI em [http://localhost:3000/components](http://localhost:3000/components) (`src/app/components/page.tsx`), usada para visualizar todas as variantes de cada componente conforme são criados.
 
-## Learn More
+## Comandos úteis
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev          # servidor de desenvolvimento
+pnpm build        # build de produção
+pnpm lint         # checar problemas (ESLint)
+pnpm lint:fix     # corrigir automaticamente
+pnpm format       # formatar arquivos (Prettier)
+pnpm format:check # checar formatação sem alterar arquivos
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/                # rotas (App Router)
+    components/        # página de showcase dos componentes de UI
+    globals.css        # tokens de design (cores, fontes, radii) e Tailwind
+    layout.tsx          # layout raiz e fontes (Inter + DM Sans)
+  components/ui/       # componentes de UI (Button, ...)
+  lib/                  # utilitários (ex.: cn)
+```
 
-## Deploy on Vercel
+## Componentes disponíveis
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Button** (`src/components/ui/button.tsx`) — variantes `default`, `accent`, `secondary`, `outline`, `ghost`, `destructive` e `link`; tamanhos `sm`, `default`, `lg` e `icon`; formato `pill` para CTAs de marketing.
